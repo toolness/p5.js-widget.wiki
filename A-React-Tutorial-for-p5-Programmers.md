@@ -113,4 +113,41 @@ But, some of these new technologies reflect really interesting *ideas* that can 
 
 ## Making The Circle Move
 
-**I still need to write this!**
+To make the circle move, we need to add some *state* to our Sketch component:
+
+```jsx
+var Sketch = React.createClass({
+  getInitialState: function() {
+    return {x: 50, y: 50};
+  },
+  handleMouseMove: function(event) {
+    this.setState({
+      x: event.clientX,
+      y: event.clientY
+    });
+  },
+  render: function() {
+    return (
+      <svg width="640" height="480" onMouseMove={this.handleMouseMove}>
+        <circle cx={this.state.x} cy={this.state.y} r="40"
+                stroke="black" fill="white"/>
+      </svg>
+    );
+  }
+});
+
+ReactDOM.render(
+  <Sketch/>,
+  document.getElementById('sketch')
+);
+```
+
+In the above code, our state has two properties, `x` and `y`.  These both start at `50`, because React automatically calls our component's [`getInitialState()`](https://facebook.github.io/react/docs/component-specs.html#getinitialstate) function when our component is first created.
+
+Assigning to the `onMouseMove` attribute in `render()` is a lot like assigning to the `onmousemove` attribute in HTML, only much more [flexible](https://facebook.github.io/react/docs/events.html) and tied to the lifetime of our component.
+
+So, when the user moves their mouse on our SVG:
+
+1. The browser notifies React, which then calls our event handler method, `handleMouseMove()`.
+2. Our event handler calls [`setState()`](https://facebook.github.io/react/docs/component-api.html#setstate) to update the state of our component.
+3. React notices that our component's state has changed, so it calls our component's `render()` method to figure out what should change on the page.
