@@ -58,7 +58,7 @@ In the JS, you're doing a number of things:
 
 The `Sketch` component has only one method called [`render()`](https://facebook.github.io/react/docs/component-specs.html#render), and it's actually a little bit like the `draw()` method of a p5 sketch, with a few notable exceptions:
 
-* It's not called 60 times per second. In fact, it's only called whenever the **state** of the component changes. **State** is just data which uniquely determines how the component should display itself--more on that later.
+* By default, it's not called 60 times per second. In fact, it's only called whenever the **state** of the component changes. **State** is just data which uniquely determines how the component should display itself--more on that later.
 
 * It generally doesn't call many functions itself, but rather *returns* a [React Element](https://facebook.github.io/react/docs/glossary.html#react-elements) which represents what the DOM controlled by React should look like.
 
@@ -85,3 +85,28 @@ function render() {
 ```
 
 You can read more about JSX in React's documentation on [JSX Syntax](https://facebook.github.io/react/docs/displaying-data.html#jsx-syntax). JSX isn't required to use React, but it tends to make React code read more concisely.
+
+## Transpiling Ugh
+
+So JSX is cool and all, but because it's not part of the JavaScript standard or anything, browser's won't understand it by default. So we'll need to use something called a [transpiler](https://www.stevefenton.co.uk/2012/11/compiling-vs-transpiling/) to convert our JSX into JS.
+
+We don't just want a transpiler for the JSX benefits, though; we'll also eventually want to take advantage of the newest version of JavaScript, [ES2015](https://babeljs.io/docs/learn-es2015/), and it isn't fully supported across all major browsers yet. So our transpiler will help solve that problem too.
+
+Right now we're going to use a transpiler called Babel, which works in the browser. To use it, we'll first rename `react-sketch.js` to `react-sketch.jsx` and then change out HTML a bit:
+
+```html
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>React Sketch</title>
+<div id="sketch"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-core/5.8.23/browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.0.1/react.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.0.1/react-dom.js"></script>
+<script type="text/babel" src="react-sketch.jsx"></script>
+```
+
+The browser won't load our `react-sketch.jsx` file itself, because it doesn't know what to do with a script of type `text/babel`. Instead, Babel will find that tag, manually load our content itself, transpile it, and then tell the browser to run it. Cool! Sort of.
+
+By now your head might be spinning a bit from all this new tooling and stuff. The field is actually moving so fast that some programmers are saying [JavaScript development is crazy](http://www.planningforaliens.com/blog/2016/04/11/why-js-development-is-crazy/), which is a fair point!
+
+But, some of these new technologies reflect really interesting *ideas* that can enlighten us even if we decide not to use them, so I'm going to try to spend the rest of this tutorial focusing on the "big picture" rather than the nitty-gritty details, which you can read up on elsewhere.
