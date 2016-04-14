@@ -46,3 +46,26 @@ Loading this page should give you a stationary circle:
 
 <img src="http://p5js.org/img/get-started/first-sketch.png">
 
+Let's examine the code you just wrote.
+
+In the HTML, you're loading two libraries, React and ReactDOM. There actually used to be just one library, and the distinction between the two isn't actually completely obvious. You're welcome to [read an explanation on StackOverflow](http://stackoverflow.com/a/34114665/2422398), but it's totally fine if you skip it.
+
+In the JS, you're doing a number of things:
+
+1. You're calling a function called [`React.createClass()`](https://facebook.github.io/react/docs/top-level-api.html#react.createclass) and assigning its return value to a variable called `Sketch`. Here you're creating something called a React *component*, and it's the fundamental building block of React-powered programs. Components are nicely self-contained chunks of functionality that you can hook together to build awesome things.
+
+2. You're calling a function called [`ReactDOM.render()`](https://facebook.github.io/react/docs/top-level-api.html#reactdom.render) and passing a DOM node as its second argument. This basically "injects" your React program into the web page.
+
+The `Sketch` component has only one method called [`render()`](https://facebook.github.io/react/docs/component-specs.html#render), and it's actually a little bit like the `draw()` method of a p5 sketch, with a few notable exceptions:
+
+* It's not called 60 times per second. In fact, it's only called whenever the **state** of the component changes. **State** is just data which uniquely determines how the component should display itself--more on that later.
+
+* It generally doesn't call many functions itself, but rather *returns* a [React Element](https://facebook.github.io/react/docs/glossary.html#react-elements) which represents what the DOM controlled by React should look like.
+
+Our `render()` function is calling [`React.createElement()`](https://facebook.github.io/react/docs/top-level-api.html#react.createelement), which is the primary mechanism through which React Elements are created. In our case, we're creating an [`<svg>` element](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/svg) with `width` and `height` attributes; the single child of this element is an [SVG `<circle>` element](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/circle) with `cx`, `cy`, `r`, `stroke`, and `fill` attributes. Its HTML representation looks like this:
+
+```html
+<svg width="640" height="480">
+  <circle cx="50" cy="50" r="40" stroke="black" fill="white" />
+</svg>
+```
