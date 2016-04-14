@@ -24,12 +24,12 @@ And the following JS file:
 var Sketch = React.createClass({
   render: function() {
     return React.createElement('svg', {
-      width: 640,
-      height: 480
+      width: '640',
+      height: '480'
     }, React.createElement('circle', {
-      cx: 50,
-      cy: 50,
-      r: 40,
+      cx: '50',
+      cy: '50',
+      r: '40',
       stroke: 'black',
       fill: 'white'
     }));
@@ -69,3 +69,19 @@ Our `render()` function is calling [`React.createElement()`](https://facebook.gi
   <circle cx="50" cy="50" r="40" stroke="black" fill="white" />
 </svg>
 ```
+
+## JSX
+
+It turns out that React rendering code is so peppered with calls to `React.createElement()` that its creators made some [syntactic sugar](https://en.wikipedia.org/wiki/Syntactic_sugar) for it called JSX. In JSX, the following is literally equivalent to our `Sketch` component's `render()` method:
+
+```jsx
+function render() {
+  return (
+    <svg width="640" height="480">
+      <circle cx="50" cy="50" r="40" stroke="black" fill="white"/>
+    </svg>
+  );
+}
+```
+
+You can read more about JSX in React's documentation on [JSX Syntax](https://facebook.github.io/react/docs/displaying-data.html#jsx-syntax). JSX isn't required to use React, but it tends to make React code read more concisely.
