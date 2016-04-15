@@ -151,3 +151,19 @@ So, when the user moves their mouse on our SVG:
 1. The browser notifies React, which then calls our event handler method, `handleMouseMove()`.
 2. Our event handler calls [`setState()`](https://facebook.github.io/react/docs/component-api.html#setstate) to update the state of our component.
 3. React notices that our component's state has changed, so it calls our component's `render()` method to figure out what should change on the page.
+
+## A Virtual DOM
+
+From looking at the `render()` method, you might assume that React is wiping out the existing DOM and replacing it with the one that `render()` provides.
+
+If this were the case, then React would be a lot slower than hand-crafted code that only changes the parts of the DOM that need changing.
+
+Fortunately, this *isn't* the case. Open your browser's element inspector as you drag around the circle, and you will see something like this:
+
+![element-inspector](https://cloud.githubusercontent.com/assets/124687/14549161/704076f4-028b-11e6-8161-7cda73c39483.gif)
+
+The purple background behind the values of `cx` and `cy` in the inspector reflect the fact that they're the only parts of the DOM that are changing as the circle is being dragged around: if the entire SVG was being re-rendered, the whole SVG would have a purple background.
+
+This is happening because the React Element tree returned by `render()` is a collection of lightweight JavaScript objects that represent what the DOM *should* look like. React also remembers what the *last* call to `render()` returned, and it compares these two structures to determine what needs to be changed in the actual page's DOM. Then it applies only those changes.
+
+React's lightweight representation of the DOM is sometimes called a [Virtual DOM](https://facebook.github.io/react/docs/glossary.html), and because most of its time is spent analyzing that--instead of looking at the real DOM, which is quite slow--rendering happens very quickly.
