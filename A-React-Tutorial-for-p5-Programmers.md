@@ -13,7 +13,7 @@ page's actual DOM.
 
 It does this largely by providing an abstraction called a **React Component** to encapsulate the
 functionality of a visible part of the page into a self-documenting, reusable building block. For instance,
-at the time of this writing, p5.js-widget contains the following components:
+at the time of this writing, [p5.js-widget](https://toolness.github.io/p5.js-widget/) contains the following components:
 
 * [`Editor`](https://github.com/toolness/p5.js-widget/blob/master/lib/editor.tsx) is the [CodeMirror](http://codemirror.net/)-powered widget that allows the user to tinker with p5 code.
 * [`Preview`](https://github.com/toolness/p5.js-widget/blob/master/lib/preview.tsx) is the area that presents the user with their running sketch.
