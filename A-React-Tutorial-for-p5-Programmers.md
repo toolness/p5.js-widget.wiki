@@ -2,6 +2,18 @@ This is a [React](http://facebook.github.io/react/) tutorial for people who are 
 
 This tutorial is a riff on p5's [Get Started](http://p5js.org/get-started/) tutorial, because it's both familiar and fun.
 
+## Why React?
+
+I decided to use React for [p5.js-widget](https://toolness.github.io/p5.js-widget/) for a few reasons:
+
+* Like any good tool, it provides (what I believe to be) an incredible amount of **leverage** for a minimal amount of **cognitive overhead**. Unlike a lot of its contemporaries, the surface area of its API is fairly small, which makes it relatively quick to learn. Every feature of its design solves multiple problems I've had in the past when it comes to designing reliable and maintainable user interfaces.
+
+* It **encourages** best practices without **mandating** them. For example, it highly recommends writing [pure functions](https://en.wikipedia.org/wiki/Pure_function) without exploding if you decide not to follow its advice. Its documentation constantly nudges you towards understanding the [benefits](http://facebook.github.io/react/docs/advanced-performance.html#immutable-js-to-the-rescue) of [immutability](http://facebook.github.io/react/docs/update.html) without absolutely *requiring* that you use immutable data structures. It encourages being explicit about how data flows through your app without forcing you to follow its conventions. It nudges you to have [stateless components](https://facebook.github.io/react/docs/interactivity-and-dynamic-uis.html#what-components-should-have-state). All of this makes it easier to learn, because it allows you to engage with it at whatever level you're comfortable with, and then improve from there.
+
+* Its documentation constantly invites you to [peek under the hood](https://facebook.github.io/react/docs/interactivity-and-dynamic-uis.html#under-the-hood-autobinding-and-event-delegation) and learn how it works. This helps demystify things and allows me to better intuit where my bugs may be coming from when they inevitably occur, thanks to the [law of leaky abstractions](http://www.joelonsoftware.com/articles/LeakyAbstractions.html).
+
+* Since I started using it in 2014, it's been the only front-end library that hasn't either (A) left me in "analysis paralysis" mode as I fret over how to architect my app, or (B) resulted in lots of spaghetti code that makes me wish that I could just rewrite the whole thing from scratch. Thanks to the aforementioned best practices, I feel like the React-based apps I've written have consistently been reasonably maintainable, testable, self-documenting, and modular.
+
 ## Your First (React) Sketch
 
 Start out with the following HTML file:
