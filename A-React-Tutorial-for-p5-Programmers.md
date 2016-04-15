@@ -12,6 +12,8 @@ I decided to use React for [p5.js-widget](https://toolness.github.io/p5.js-widge
 
 * Its documentation constantly invites one to [peek under the hood](https://facebook.github.io/react/docs/interactivity-and-dynamic-uis.html#under-the-hood-autobinding-and-event-delegation) and learn how it works. This helps demystify things and allows me to better intuit where my bugs may be coming from when they inevitably occur (thanks to the [law of leaky abstractions](http://www.joelonsoftware.com/articles/LeakyAbstractions.html)).
 
+* It has *very* good debugging messages: when it notices you doing something that it thinks might lead to problems, it logs a message to the console and often includes a link to learn more.
+
 * Since I started using it in 2014, it's been the only front-end library that hasn't either (A) left me in "analysis paralysis" mode as I fret over how to architect my app, or (B) resulted in lots of spaghetti code that makes me wish that I could just rewrite the whole thing from scratch. Thanks to the aforementioned best practices, I feel like the React-based apps I've written have consistently been reasonably maintainable, testable, self-documenting, and modular.
 
 ## Your First (React) Sketch
