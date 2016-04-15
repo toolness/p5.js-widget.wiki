@@ -2,6 +2,24 @@ This is a [React](http://facebook.github.io/react/) tutorial for people who are 
 
 This tutorial is a riff on p5's [Get Started](http://p5js.org/get-started/) tutorial, because it's both familiar and fun.
 
+## What is React?
+
+Traditionally, most dynamic web applications are written by directly manipulating the DOM, attaching
+event listeners to it, and so forth. While this is fine for simple applications, as a program grows it can
+also quickly lead to very complex and error-prone code if one isn't really careful.
+
+React is an *alternative* to directly manipulating the DOM. While it does offer some [escape hatches](http://facebook.github.io/react/docs/working-with-the-browser.html) to interact with third-party libraries or certain cutting-edge browser features, it largely serves as a layer of abstraction between your code and the
+page's actual DOM.
+
+It does this largely by providing an abstraction called a **React Component** to encapsulate the
+functionality of a visible part of the page into a self-documenting, reusable building block. For instance,
+at the time of this writing, p5.js-widget contains the following components:
+
+* [`Editor`](https://github.com/toolness/p5.js-widget/blob/master/lib/editor.tsx) is the [CodeMirror](http://codemirror.net/)-powered widget that allows the user to tinker with p5 code.
+* [`Preview`](https://github.com/toolness/p5.js-widget/blob/master/lib/preview.tsx) is the area that presents the user with their running sketch.
+* [`Toolbar`](https://github.com/toolness/p5.js-widget/blob/master/lib/toolbar.tsx) is the area that provides controls to play and stop the user's sketch.
+* [`App`](https://github.com/toolness/p5.js-widget/blob/master/lib/app.tsx) brings all these components together and facilitates communication between them.
+
 ## Why React?
 
 I decided to use React for [p5.js-widget](https://toolness.github.io/p5.js-widget/) for a few reasons:
