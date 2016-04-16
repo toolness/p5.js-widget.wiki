@@ -207,3 +207,9 @@ The purple background behind the values of `cx` and `cy` in the inspector reflec
 This is happening because the React Element tree returned by `render()` is a collection of lightweight JavaScript objects that represent what the DOM *should* look like. React also remembers what the *last* call to `render()` returned, and it compares these two structures to determine what needs to be changed in the actual page's DOM. Then it applies only those changes.
 
 React's lightweight representation of the DOM is sometimes called a [Virtual DOM](https://facebook.github.io/react/docs/glossary.html), and because most of its time is spent analyzing that--instead of looking at the real DOM, which is quite slow--rendering happens very quickly.
+
+## Where To Go From Here
+
+While this tutorial may be expanded in the future, for now this is all there is.
+
+There's still more to learn, though! For now, I recommend starting with the [Displaying Data](http://facebook.github.io/react/docs/displaying-data.html) tutorial on the React site, and following the "Next →" links at the bottom of each page from there.
