@@ -1,3 +1,5 @@
+**This guide is a work in progress. [Feedback is welcome!](https://github.com/toolness/p5.js-widget/issues/7#issuecomment-210131513)**
+
 This is a [React](http://facebook.github.io/react/) tutorial for people who are already familiar with [p5.js](http://p5js.org). A basic conceptual familiarity with the [Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) is also highly recommended: if you're unfamiliar with it, consider reading p5's [Beyond the canvas](https://github.com/processing/p5.js/wiki/Beyond-the-canvas) tutorial.
 
 This tutorial is a riff on p5's [Get Started](http://p5js.org/get-started/) tutorial, because it's both familiar and fun.
