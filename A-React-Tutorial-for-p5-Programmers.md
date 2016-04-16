@@ -94,7 +94,7 @@ The `Sketch` component has only one method called [`render()`](https://facebook.
 
 * By default, it's not called 60 times per second. In fact, it's only called whenever the **state** of the component changes. **State** is just data which uniquely determines how the component should display itself--more on that later.
 
-* It generally doesn't call many functions itself, but rather *returns* a [React Element](https://facebook.github.io/react/docs/glossary.html#react-elements) which represents what the DOM controlled by React should look like.
+* It generally doesn't call many functions itself, but rather *returns* a [React Element](https://facebook.github.io/react/docs/glossary.html#react-elements) which represents what the DOM controlled by React should look like. A React Element is *not* a full-fledged DOM element; more on that later, too.
 
 Our `render()` function is calling [`React.createElement()`](https://facebook.github.io/react/docs/top-level-api.html#react.createelement), which is the primary mechanism through which React Elements are created. In our case, we're creating an [`<svg>` element](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/svg) with `width` and `height` attributes; the single child of this element is an [SVG `<circle>` element](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/circle) with `cx`, `cy`, `r`, `stroke`, and `fill` attributes. Its HTML representation looks like this:
 
