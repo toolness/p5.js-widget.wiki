@@ -36,6 +36,12 @@ I decided to use React for [p5.js-widget](https://toolness.github.io/p5.js-widge
 
 * Since I started using it in 2014, it's been the only front-end library that hasn't either (A) left me in "analysis paralysis" mode as I fret over how to architect my app, or (B) resulted in lots of spaghetti code that makes me wish that I could just rewrite the whole thing from scratch. Thanks to the aforementioned best practices, I feel like the React-based apps I've written have consistently been reasonably maintainable, testable, self-documenting, and modular.
 
+## Give It Five Minutes
+
+The following passage from the [Why React?](https://facebook.github.io/react/docs/why-react.html) page on React's website helped me out when I was first learning it, so I'll pass it on here:
+
+> React challenges a lot of conventional wisdom, and at first glance some of the ideas may seem crazy. [Give it five minutes](https://signalvnoise.com/posts/3124-give-it-five-minutes) while reading this guide; those crazy ideas have worked for building thousands of components both inside and outside of Facebook and Instagram.
+
 ## Your First (React) Sketch
 
 Start out with the following HTML file:
