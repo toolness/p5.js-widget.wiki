@@ -132,7 +132,7 @@ So JSX is cool and all, but because it's not part of the JavaScript standard or 
 
 We don't just want a transpiler for the JSX benefits, though; we'll also eventually want to take advantage of the newest version of JavaScript, [ES2015](https://babeljs.io/docs/learn-es2015/), and it isn't fully supported across all major browsers yet. So our transpiler will help solve that problem too.
 
-Right now we're going to use a transpiler called Babel, which works in the browser. To use it, we'll first rename `react-sketch.js` to `react-sketch.jsx` and then change out HTML a bit:
+Right now we're going to use a transpiler called Babel, which works in the browser. To use it, we'll first rename `react-sketch.js` to `react-sketch.jsx` and then change our HTML a bit:
 
 ```html
 <!DOCTYPE html>
